@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XIV QR</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="assets/js/main.js"></script>
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link href="https://fonts.cdnfonts.com/css/beatrice-display-trial" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body x-data="homePage()">
+  <div class="topbar">
+    <div class="wrap">
+      <div class="left-nav">
+        <button class="menu-btn" type="button" aria-label="menu" onclick="location.href='products.html'"><span></span><span></span></button>
+        <a href="index.html">Home</a>
+        <a href="products.html">Collections</a>
+        <a href="products.html">New</a>
+      </div>
+      <a class="logo" href="index.html"><img src="images/brand-mark.png" alt="XIV"></a>
+      <div class="right-nav">
+        <button class="round-btn" type="button" aria-label="wishlist" onclick="location.href='cart.html'"><span class="wish-mark"></span></button>
+        <a class="cart-btn" href="cart.html">Cart <span class="cart-dot"><span class="bag-mark"></span></span></a>
+        <button class="round-btn" type="button" aria-label="profile" onclick="location.href='checkout.html'"><span class="user-mark"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap hero">
+    <div>
+      <div class="hero-small">MEN<br>WOMEN<br>KIDS</div>
+      <div class="search-box hero-search">
+        <span><i class="search-mark"></i></span>
+        <input x-model="q" placeholder="Search">
+      </div>
+      <h1 class="font-big hero-title">NEW<br>COLLECTION</h1>
+      <p class="season">Summer<br>2024</p>
+      <a class="shop-go" href="products.html">Go To Shop <span class="line-go"></span></a>
+    </div>
+    <div class="hero-photos">
+      <a class="hero-card" href="product.html"><img src="images/white-pants.png" alt="white pants"></a>
+      <a class="hero-card" href="product.html"><img src="images/printed-black.png" alt="black shirt"></a>
+      <div class="slide-mini">
+        <button class="nav-mini prev-mini" type="button" onclick="location.href='products.html'"><span></span></button>
+        <button class="nav-mini next-mini" type="button" onclick="location.href='products.html'"><span></span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap part">
+    <div class="part-head">
+      <h2 class="font-big part-title">NEW<br>THIS WEEK <span class="blue">(50)</span></h2>
+      <a class="see-all" href="products.html">See All</a>
+    </div>
+    <div class="week-grid">
+      <div class="prod" x-show="hasText('embroidered seersucker shirt')">
+        <div class="prod-pic"><a class="pic-link" href="product.html"><img src="images/line-shirt.png" alt="shirt"></a><button class="add-box" type="button" data-open="cart.html" @click="addAndGo('Embroidered Seersucker Shirt','V-Neck T-Shirt',99,'images/line-shirt.png','cart.html')">+</button></div>
+        <div class="prod-kind">V-Neck T-Shirt</div>
+        <div class="prod-name">Embroidered Seersucker Shirt</div>
+        <div class="prod-price">$ 99</div>
+      </div>
+      <div class="prod" x-show="hasText('basic slim fit t-shirt')">
+        <div class="prod-pic"><a class="pic-link" href="product.html"><img src="images/white-plain.png" alt="white tee"></a><button class="add-box" type="button" data-open="cart.html" @click="addAndGo('Basic Slim Fit T-Shirt','Cotton T Shirt',99,'images/white-plain.png','cart.html')">+</button></div>
+        <div class="prod-kind">Cotton T Shirt</div>
+        <div class="prod-name">Basic Slim Fit T-Shirt</div>
+        <div class="prod-price">$ 99</div>
+      </div>
+      <div class="prod" x-show="hasText('blurred print t-shirt')">
+        <div class="prod-pic"><a class="pic-link" href="product.html"><img src="images/paint-tee.png" alt="print tee"></a><button class="add-box" type="button" data-open="cart.html" @click="addAndGo('Blurred Print T-Shirt','Henley T-Shirt',99,'images/paint-tee.png','cart.html')">+</button></div>
+        <div class="prod-kind">Henley T-Shirt</div>
+        <div class="prod-name">Blurred Print T-Shirt</div>
+        <div class="prod-price">$ 99</div>
+      </div>
+      <div class="prod" x-show="hasText('full sleeve zipper')">
+        <div class="prod-pic"><a class="pic-link" href="product.html"><img src="images/cream-tee.png" alt="cream tee"></a><button class="add-box" type="button" data-open="cart.html" @click="addAndGo('Full Sleeve Zipper','Crewneck T-Shirt',99,'images/cream-tee.png','cart.html')">+</button></div>
+        <div class="prod-kind">Crewneck T-Shirt</div>
+        <div class="prod-name">Full Sleeve Zipper</div>
+        <div class="prod-price">$ 99</div>
+      </div>
+    </div>
+    <p class="notice" x-show="msg" x-text="msg" x-cloak></p>
+    <div class="pager">
+      <button class="nav-mini prev-mini" type="button" onclick="location.href='products.html'"><span></span></button>
+      <button class="nav-mini next-mini" type="button" onclick="location.href='products.html'"><span></span></button>
+    </div>
+  </div>
+
+  <div class="wrap part">
+    <div class="collection-head">
+      <h2 class="font-big part-title">XIV<br>COLLECTIONS<br>23-24</h2>
+      <div class="filter-note">Filters(+)</div>
+      <div class="sort-note">Sorts(-)<br>Less to more<br>More to Less</div>
+      <div class="tabs">
+        <button type="button" onclick="location.href='products.html'">(ALL)</button>
+        <button type="button" onclick="location.href='products.html'">Men</button>
+        <button type="button" onclick="location.href='products.html'">Women</button>
+        <button type="button" onclick="location.href='products.html'">KID</button>
+      </div>
+    </div>
+    <div class="collection-grid">
+      <div class="prod">
+        <div class="prod-pic"><a class="pic-link" href="product.html"><img src="images/camo-tee.png" alt="heavy shirt"></a><button class="add-box" type="button" data-open="cart.html" @click="addAndGo('Basic Heavy Weight T-Shirt','Cotton T Shirt',199,'images/camo-tee.png','cart.html')">+</button></div>
+        <div class="prod-kind">Cotton T Shirt</div>
+        <div class="prod-name">Basic Heavy Weight T-Shirt</div>
+        <div class="prod-price">$ 199</div>
+      </div>
+      <div class="prod">
+        <div class="prod-pic"><a class="pic-link" href="product.html"><img src="images/white-pants.png" alt="jeans"></a><button class="add-box" type="button" data-open="cart.html" @click="addAndGo('Soft Wash Straight Fit Jeans','Cotton Jeans',199,'images/white-pants.png','cart.html')">+</button></div>
+        <div class="prod-kind">Cotton Jeans</div>
+        <div class="prod-name">Soft Wash Straight Fit Jeans</div>
+        <div class="prod-price">$ 199</div>
+      </div>
+      <div class="prod">
+        <div class="prod-pic"><a class="pic-link" href="product.html"><img src="images/cream-back.png" alt="cream shirt"></a><button class="add-box" type="button" data-open="cart.html" @click="addAndGo('Basic Heavy Weight T-Shirt','Cotton T Shirt',199,'images/cream-back.png','cart.html')">+</button></div>
+        <div class="prod-kind">Cotton T Shirt</div>
+        <div class="prod-name">Basic Heavy Weight T-Shirt</div>
+        <div class="prod-price">$ 199</div>
+      </div>
+    </div>
+    <div class="more">More<div class="down-mark"></div></div>
+  </div>
+
+  <div class="wrap approach">
+    <h2>OUR APPROACH TO FASHION DESIGN</h2>
+    <p>at elegant vogue, we blend creativity with craftsmanship to create fashion that transcends trends and stands the test of time each design is meticulously crafted, ensuring the highest quality exquisite finish</p>
+    <div class="look-row">
+      <img src="images/grey-set.png" alt="street model">
+      <img src="images/street-look.png" alt="brown look">
+      <img src="images/white-pants.png" alt="white outfit">
+      <img src="images/white-detail.png" alt="white cloth">
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <b>INFO</b>
+          <a href="products.html">PRICING</a>
+          <a href="index.html">ABOUT</a>
+          <a href="checkout.html">CONTACTS</a>
+          <br>
+          <b>LANGUAGES</b>
+          <a href="index.html">ENG</a>
+          <a href="index.html">ESP</a>
+          <a href="index.html">SVE</a>
+        </div>
+        <div class="foot-logo">
+          <b>TECHNOLOGIES</b>
+          <img src="images/brand-mark.png" alt="XIV">
+          <h2 class="font-big">XIV<br>QR</h2>
+        </div>
+        <div><p>Near-field communication</p></div>
+      </div>
+      <div class="copy"><span>(c) 2024 - copyright</span><span>privacy</span></div>
+    </div>
+  </div>
+</body>
+</html>

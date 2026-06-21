@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abstract Print Shirt</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="assets/js/main.js"></script>
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link href="https://fonts.cdnfonts.com/css/beatrice-display-trial" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body x-data="itemPage()">
+  <div class="topbar">
+    <div class="wrap">
+      <div class="left-nav">
+        <button class="menu-btn" type="button" aria-label="menu" onclick="location.href='products.html'"><span></span><span></span></button>
+        <a href="index.html">Home</a>
+        <a href="products.html">Collections</a>
+        <a href="products.html">Deals</a>
+      </div>
+      <a class="logo" href="index.html"><img src="images/brand-mark.png" alt="XIV"></a>
+      <div class="right-nav">
+        <button class="round-btn" type="button" aria-label="wishlist" onclick="location.href='cart.html'"><span class="wish-mark"></span></button>
+        <a class="cart-btn" href="cart.html">Cart <span class="cart-dot"><span class="bag-mark"></span></span></a>
+        <button class="round-btn" type="button" aria-label="profile" onclick="location.href='checkout.html'"><span class="user-mark"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap detail-main">
+    <div class="big-photo"><img :src="active" alt="shirt photo"></div>
+    <div class="thumbs">
+      <button type="button" @click="pickImg('images/printed-black.png')"><img src="images/printed-black.png" alt="front"></button>
+      <button type="button" @click="pickImg('images/cream-back.png')"><img src="images/cream-back.png" alt="back"></button>
+      <button type="button" @click="pickImg('images/dreads-tee.png')"><img src="images/dreads-tee.png" alt="side"></button>
+      <button type="button" @click="pickImg('images/flower-shirt.png')"><img src="images/flower-shirt.png" alt="shirt"></button>
+      <button type="button" @click="pickImg('images/line-shirt.png')"><img src="images/line-shirt.png" alt="folded"></button>
+    </div>
+    <div class="detail-box">
+      <button class="detail-like" type="button" aria-label="like" onclick="location.href='cart.html'"><span class="wish-mark"></span></button>
+      <h1>ABSTRACT PRINT SHIRT</h1>
+      <p class="detail-price">$99</p>
+      <p class="tax">MRP incl. of all taxes</p>
+      <p class="detail-text">Relaxed-fit shirt. Camp collar and short sleeves. Button-up front.</p>
+      <p class="muted-label">Color</p>
+      <div class="colors">
+        <button class="c1" type="button" @click="color='gray'"></button>
+        <button class="c2" type="button" @click="color='silver'"></button>
+        <button class="c3" type="button" @click="color='black'"></button>
+        <button class="c4" type="button" @click="color='mint'"></button>
+        <button class="c5" type="button" @click="color='white'"></button>
+        <button class="c6" type="button" @click="color='blue'"></button>
+      </div>
+      <p class="muted-label">Size</p>
+      <div class="detail-sizes">
+        <button type="button" @click="size='XS'">XS</button>
+        <button type="button" @click="size='S'">S</button>
+        <button type="button" @click="size='M'">M</button>
+        <button type="button" @click="size='L'">L</button>
+        <button type="button" @click="size='XL'">XL</button>
+        <button type="button" @click="size='2X'">2X</button>
+      </div>
+      <div class="guide">FIND YOUR SIZE  |  MEASUREMENT GUIDE</div>
+      <button class="add-wide" type="button" data-open="cart.html" @click="addCurrent()">ADD</button>
+      <p class="notice" x-show="msg" x-text="msg" x-cloak></p>
+    </div>
+  </div>
+</body>
+</html>

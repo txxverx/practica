@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="assets/js/main.js"></script>
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link href="https://fonts.cdnfonts.com/css/beatrice-display-trial" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body x-data="productsPage()">
+  <div class="topbar">
+    <div class="wrap">
+      <div class="left-nav">
+        <button class="menu-btn" type="button" aria-label="menu" onclick="location.href='products.html'"><span></span><span></span></button>
+        <a href="index.html">Home</a>
+        <a href="products.html">Collections</a>
+        <a href="products.html">New</a>
+      </div>
+      <a class="logo" href="index.html"><img src="images/brand-mark.png" alt="XIV"></a>
+      <div class="right-nav">
+        <button class="round-btn" type="button" aria-label="wishlist" onclick="location.href='cart.html'"><span class="wish-mark"></span></button>
+        <a class="cart-btn" href="cart.html">Cart <span class="cart-dot"><span class="bag-mark"></span></span></a>
+        <button class="round-btn" type="button" aria-label="profile" onclick="location.href='checkout.html'"><span class="user-mark"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap catalog-page">
+    <div class="side-filter">
+      <h2>Filters</h2>
+      <p class="filter-name">Size</p>
+      <div class="size-row">
+        <button type="button" onclick="location.href='products.html'">XS</button>
+        <button type="button" onclick="location.href='products.html'">S</button>
+        <button type="button" onclick="location.href='products.html'">M</button>
+        <button type="button" onclick="location.href='products.html'">L</button>
+        <button type="button" onclick="location.href='products.html'">XL</button>
+        <button type="button" onclick="location.href='products.html'">2X</button>
+      </div>
+      <p class="filter-name">Availability</p>
+      <label class="check-row"><input type="checkbox"> Availability <span>(450)</span></label>
+      <label class="check-row"><input type="checkbox"> Out Of Stack <span>(18)</span></label>
+      <button class="filter-line" type="button" onclick="location.href='products.html'">Category <i></i></button>
+      <button class="filter-line" type="button" onclick="location.href='products.html'">Colors <i></i></button>
+      <button class="filter-line" type="button" onclick="location.href='products.html'">Price Range <i></i></button>
+      <button class="filter-line" type="button" onclick="location.href='products.html'">Collections <i></i></button>
+      <button class="filter-line" type="button" onclick="location.href='products.html'">Tags <i></i></button>
+      <button class="filter-line" type="button" onclick="location.href='products.html'">Ratings <i></i></button>
+    </div>
+
+    <div>
+      <p class="crumb">Home / Products</p>
+      <h1 class="font-big page-title">PRODUCTS</h1>
+      <div class="catalog-tools">
+        <div class="search-box">
+          <span><i class="search-mark"></i></span>
+          <input x-model="q" placeholder="Search">
+        </div>
+        <div class="tag-grid">
+          <button class="on" type="button" @click="pick('all')">NEW</button>
+          <button type="button" @click="pick('shirts')">SHIRTS</button>
+          <button type="button" @click="pick('shirts')">POLO SHIRTS</button>
+          <button type="button" @click="pick('shorts')">SHORTS</button>
+          <button type="button" @click="pick('suits')">SUITS</button>
+          <button type="button" @click="pick('all')">BEST SELLERS</button>
+          <button type="button" @click="pick('shirts')">T-SHIRTS</button>
+          <button type="button" @click="pick('jeans')">JEANS</button>
+          <button type="button" @click="pick('jackets')">JACKETS</button>
+          <button type="button" @click="pick('coats')">COATS</button>
+        </div>
+      </div>
+      <p class="notice" x-show="msg" x-text="msg" x-cloak></p>
+      <div class="catalog-grid">
+        <div class="prod" x-show="show('basic slim fit t-shirt cotton', 'shirts')">
+          <div class="prod-pic"><a class="pic-link" href="product.html"><img src="images/cream-tee.png" alt="cream shirt"></a><button class="add-box" type="button" data-open="cart.html" @click="addAndGo('Basic Slim Fit T-Shirt','Cotton T Shirt',199,'images/cream-tee.png','cart.html')">+</button></div>
+          <div class="prod-kind">Cotton T Shirt</div>
+          <div class="prod-name">Basic Slim Fit T-Shirt</div>
+          <div class="prod-price">$ 199</div>
+        </div>
+        <div class="prod" x-show="show('basic heavy weight t-shirt black', 'shirts')">
+          <div class="prod-pic"><a class="pic-link" href="product.html"><img src="images/black-clean.png" alt="black shirt"></a><button class="add-box" type="button" data-open="cart.html" @click="addAndGo('Basic Heavy Weight T-Shirt','Crewneck T-Shirt',199,'images/black-clean.png','cart.html')">+</button></div>
+          <div class="prod-kind">Crewneck T-Shirt</div>
+          <div class="prod-name">Basic Heavy Weight T-Shirt</div>
+          <div class="prod-price">$ 199</div>
+        </div>
+        <div class="prod" x-show="show('full sleeve zipper cotton', 'shirts')">
+          <div class="prod-pic"><a class="pic-link" href="product.html"><img src="images/flower-shirt.png" alt="print shirt"></a><button class="add-box" type="button" data-open="cart.html" @click="addAndGo('Full Sleeve Zipper','Cotton T Shirt',199,'images/flower-shirt.png','cart.html')">+</button></div>
+          <div class="prod-kind">Cotton T Shirt</div>
+          <div class="prod-name">Full Sleeve Zipper</div>
+          <div class="prod-price">$ 199</div>
+        </div>
+        <div class="prod" x-show="show('basic heavy weight t-shirt camo', 'shirts')">
+          <div class="prod-pic"><a class="pic-link" href="product.html"><img src="images/camo-tee.png" alt="camo shirt"></a><button class="add-box" type="button" data-open="cart.html" @click="addAndGo('Basic Heavy Weight T-Shirt','Cotton T Shirt',199,'images/camo-tee.png','cart.html')">+</button></div>
+          <div class="prod-kind">Cotton T Shirt</div>
+          <div class="prod-name">Basic Heavy Weight T-Shirt</div>
+          <div class="prod-price">$ 199</div>
+        </div>
+        <div class="prod" x-show="show('abstract print shirt black', 'shirts')">
+          <div class="prod-pic"><a class="pic-link" href="product.html"><img src="images/printed-black.png" alt="abstract shirt"></a><button class="add-box" type="button" data-open="cart.html" @click="addAndGo('Abstract Print Shirt','Cotton T Shirt',99,'images/printed-black.png','cart.html')">+</button></div>
+          <div class="prod-kind">Cotton T Shirt</div>
+          <div class="prod-name">Abstract Print Shirt</div>
+          <div class="prod-price">$ 99</div>
+        </div>
+        <div class="prod" x-show="show('blue soft t-shirt', 'shirts')">
+          <div class="prod-pic"><a class="pic-link" href="product.html"><img src="images/blue-tee.png" alt="blue shirt"></a><button class="add-box" type="button" data-open="cart.html" @click="addAndGo('Blue Soft T-Shirt','Cotton T Shirt',199,'images/blue-tee.png','cart.html')">+</button></div>
+          <div class="prod-kind">Cotton T Shirt</div>
+          <div class="prod-name">Blue Soft T-Shirt</div>
+          <div class="prod-price">$ 199</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

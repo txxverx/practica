@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Bag</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="assets/js/main.js"></script>
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link href="https://fonts.cdnfonts.com/css/beatrice-display-trial" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body x-data="bagPage()">
+  <div class="topbar">
+    <div class="wrap">
+      <div class="left-nav">
+        <button class="menu-btn" type="button" aria-label="menu" onclick="location.href='products.html'"><span></span><span></span></button>
+        <a href="index.html">Home</a>
+        <a href="products.html">Collections</a>
+        <a href="products.html">New</a>
+      </div>
+      <a class="logo" href="index.html"><img src="images/brand-mark.png" alt="XIV"></a>
+      <div class="right-nav">
+        <button class="round-btn" type="button" aria-label="wishlist" onclick="location.href='products.html'"><span class="wish-mark"></span></button>
+        <a class="cart-btn" href="cart.html">Cart <span class="cart-dot"><span class="bag-mark"></span></span></a>
+        <button class="round-btn" type="button" aria-label="profile" onclick="location.href='checkout.html'"><span class="user-mark"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap bag-page">
+    <div>
+      <div class="bag-tabs">
+        <button class="on" type="button" onclick="location.href='cart.html'">SHOPPING BAG</button>
+        <button type="button" onclick="location.href='products.html'"><span class="wish-mark" style="color:#777; transform:scale(.7); display:inline-block"></span></button>
+        <button type="button" onclick="location.href='products.html'">FAVOURITES</button>
+      </div>
+      <div class="bag-line">
+        <div class="bag-item" x-show="hasFirst()">
+          <button class="bag-close" type="button" @click="remove(first())">x</button>
+          <div class="bag-photo">
+            <img :src="first().img" alt="cart item">
+            <button class="small-wish" type="button" aria-label="like" onclick="location.href='products.html'"><span class="wish-mark"></span></button>
+          </div>
+          <div class="bag-info">
+            <div class="chosen-size" x-text="first().size"></div>
+            <div class="chosen-color"></div>
+            <div class="qty-mini">
+              <button type="button" @click="inc(first())">+</button>
+              <span x-text="first().qty"></span>
+              <button type="button" @click="dec(first())">-</button>
+            </div>
+            <button class="round-change" type="button" aria-label="refresh" onclick="location.href='product.html'"></button>
+          </div>
+          <div class="bag-desc">
+            <div><p x-text="first().kind"></p><b x-text="first().name"></b></div>
+            <strong x-text="money(first().price)"></strong>
+          </div>
+        </div>
+        <div class="bag-item" x-show="hasSecond()">
+          <button class="bag-close" type="button" @click="remove(second())">x</button>
+          <div class="bag-photo">
+            <img :src="second().img" alt="cart item">
+            <button class="small-wish" type="button" aria-label="like" onclick="location.href='products.html'"><span class="wish-mark"></span></button>
+          </div>
+          <div class="bag-info">
+            <div class="chosen-size" x-text="second().size"></div>
+            <div class="chosen-color"></div>
+            <div class="qty-mini">
+              <button type="button" @click="inc(second())">+</button>
+              <span x-text="second().qty"></span>
+              <button type="button" @click="dec(second())">-</button>
+            </div>
+            <button class="round-change" type="button" aria-label="refresh" onclick="location.href='product.html'"></button>
+          </div>
+          <div class="bag-desc">
+            <div><p x-text="second().kind"></p><b x-text="second().name"></b></div>
+            <strong x-text="money(second().price)"></strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary">
+      <h2>ORDER SUMMARY</h2>
+      <div class="sum-row"><span>Subtotal</span><span x-text="money(orderSub())"></span></div>
+      <div class="sum-row"><span>Shipping</span><span x-text="money(shipping)"></span></div>
+      <div class="sum-total"><span>TOTAL <span>(TAX INCL.)</span></span><span x-text="money(orderTotal())"></span></div>
+      <label class="term"><input type="checkbox"> <span>I agree to the Terms and Conditions</span></label>
+      <button class="gray-btn" type="button" data-open="checkout.html" @click="goCheckout()">CONTINUE</button>
+    </div>
+  </div>
+</body>
+</html>
